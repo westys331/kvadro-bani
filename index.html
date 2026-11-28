@@ -77,7 +77,7 @@ body:not([data-view="home"]) #home{display:none}
 body[data-view="home"] .nav .tabs, body[data-view="home"] .foot{display:none}
 
 .hero{position:relative;min-height:92vh;display:flex;align-items:flex-end;overflow:hidden}
-.hero>img,.hero>video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero>img,.hero>video{background:#000 center/cover no-repeat;position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),rgba(0,0,0,.1) 35%,rgba(0,0,0,.85))}
 .hero .wrap{position:relative;z-index:2;padding-bottom:72px;padding-top:150px;display:flex;flex-direction:column;gap:26px;align-items:flex-start}
 .hero h1{max-width:15ch;color:#fff}
@@ -205,8 +205,8 @@ body[data-mode="quad"] .foot{background:#05090f}
   </button>
   <button class="half q" data-go="quad" aria-label="Перейти к прокату квадроциклов">
     <img src="img/quad_orange.jpg" alt="" aria-hidden="true">
-    <video src="media/quad_sunset.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
-    <span class="pr">4 000 ₽ / час · акция 1+1</span>
+    <video src="media/quad_sunset.mp4" poster="img/quad_orange.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <span class="pr">4 000 ₽ / час · экипировка включена</span>
     <span class="in">
       <h2>Квадроциклы</h2>
       <p>Маршруты с инструктором, экипировка включена. Лес, поля и поляна у костра.</p>
@@ -339,35 +339,17 @@ body[data-mode="quad"] .foot{background:#05090f}
 <div class="view" id="quad">
   <section class="hero">
     <img src="img/quad_orange.jpg" alt="" aria-hidden="true">
-    <video src="media/quad_sunset.mp4" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <video src="media/quad_sunset.mp4" poster="img/quad_orange.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
     <div class="wrap">
       <span class="tag" style="color:#ff9a4d;margin:0">Прокат квадроциклов в Мариуполе</span>
       <h1>Активный отдых ждёт тебя</h1>
       <p>Лесные тропы, пересечённая местность и живописная поляна у костра. Рядом едет инструктор на отдельном квадроцикле.</p>
-      <div class="chips"><span class="chip">4 000 ₽ в час</span><span class="chip">Экипировка включена</span><span class="chip">Акция 1+1</span></div>
-      <div class="row"><a class="btn big" href="#q-calc">Рассчитать поездку</a><a class="btn ghost big" href="tel:+79492466252" style="color:#fff;border-color:rgba(255,255,255,.4)">Позвонить</a></div>
+      <div class="chips"><span class="chip">4 000 ₽ в час</span><span class="chip">Экипировка включена</span></div>
+      <div class="row"><a class="btn big" href="#q-calc">Рассчитать поездку</a><a class="btn ghost big" href="tel:+79494973196" style="color:#fff;border-color:rgba(255,255,255,.4)">Позвонить</a></div>
     </div>
   </section>
 
-  <section class="sec" id="q-promo"><div class="wrap">
-    <div class="promo">
-      <div>
-        <span class="tag" style="color:#1a0900">Акция</span>
-        <h2>Квадрокомпания 1+1</h2>
-        <p>Собирайте друзей и катайтесь выгоднее! Берите один квадроцикл, второй в подарок на час.</p>
-        <p style="margin-top:26px"><a class="btn big" href="tel:+79492466252">Забронировать: +7 (949) 246-62-52</a></p>
-      </div>
-      <div>
-        <ul>
-          <li>Бронирование оформляется по номеру телефона</li>
-          <li>Минимальная продолжительность поездки: 1 час</li>
-          <li>Профессиональный инструктор рядом с вами</li>
-          <li>Отличный повод собрать компанию</li>
-        </ul>
-      </div>
-    </div>
-  </div></section>
-
+  
   <section class="sec" id="q-price"><div class="wrap">
     <span class="tag">Цена и условия</span>
     <h2>Всё включено в стоимость часа</h2>
@@ -395,14 +377,12 @@ body[data-mode="quad"] .foot{background:#05090f}
   <section class="sec" id="q-calc"><div class="wrap">
     <span class="tag">Расчёт</span>
     <h2>Сколько стоит ваша поездка</h2>
-    <p class="lead" style="margin-top:16px">Выберите, сколько вас и на сколько часов. Акцию 1+1 посчитаем сразу.</p>
+    <p class="lead" style="margin-top:16px">Выберите, сколько квадроциклов и на сколько часов, и увидите стоимость.</p>
     <div class="book">
       <form class="panel" onsubmit="return false">
         <div class="fld"><label id="l-q">Сколько квадроциклов</label><div class="opt" role="group" aria-labelledby="l-q" id="qn"></div></div>
         <div class="fld"><label id="l-qh">На сколько часов</label><div class="opt" role="group" aria-labelledby="l-qh" id="qh"></div></div>
-        <div class="fld"><label id="l-qa">Акция</label>
-          <div class="opt" role="group" aria-labelledby="l-qa"><input type="checkbox" id="qa" checked><label for="qa">Второй квадроцикл в подарок на час</label></div></div>
-        <div class="row2">
+                <div class="row2">
           <div class="fld"><label for="qdate">Дата</label><input type="date" id="qdate"></div>
           <div class="fld"><label for="qtime">Время</label><select id="qtime"></select></div>
         </div>
@@ -416,11 +396,11 @@ body[data-mode="quad"] .foot{background:#05090f}
         <div class="tot" id="qtotal">4 000 ₽</div>
         <dl id="qsum"></dl>
         <div class="acts">
-          <a class="btn big" href="tel:+79492466252">Позвонить и забронировать</a>
+          <a class="btn big" href="tel:+79494973196">Позвонить и забронировать</a>
           <a class="btn ghost" id="qwa" href="#" target="_blank" rel="noopener">Отправить заявку в WhatsApp</a>
           <button class="btn ghost" type="button" id="qcopy">Скопировать текст заявки</button>
         </div>
-        <p class="hint">Бронирование оформляется по номеру телефона. Условия акции подтвердим при звонке.</p>
+        <p class="hint">Бронирование оформляется по телефону. Итог примерный, точное время подтвердим при звонке.</p>
       </aside>
     </div>
   </div></section>
@@ -444,8 +424,7 @@ body[data-mode="quad"] .foot{background:#05090f}
   <div class="wrap">
     <div><span class="big">Черешня</span><p style="color:#bfb2a3;max-width:34ch">Мариуполь. Бани на дровах, горячий чан и прокат квадроциклов. Приезжайте отдыхать.</p></div>
     <div><h3>Бани и квадроциклы</h3><a class="big" style="font-size:24px" href="tel:+79494973196">+7 (949) 497-31-96</a><p style="color:#bfb2a3">Звоните, подберём время.</p></div>
-    <div><h3>Акция «Квадрокомпания 1+1»</h3><a class="big" style="font-size:24px" href="tel:+79492466252">+7 (949) 246-62-52</a><p><a href="https://t.me/KvadroStyleMRPL" target="_blank" rel="noopener" style="color:#bfb2a3">Telegram: KvadroStyleMRPL</a></p></div>
-  </div>
+    </div>
   <div class="copy">© Черешня, Мариуполь. Бани и прокат квадроциклов.</div>
 </footer>
 <div class="toast" id="toast" role="status">Скопировано</div>
@@ -526,13 +505,11 @@ body[data-mode="quad"] .foot{background:#05090f}
   $('#qdate').min=today();$('#qdate').value=today();
   var qmsg='';
   function qcalc(){
-    var n=val('qn'),hh=val('qh'),promo=$('#qa').checked;
-    var gift=promo?Math.floor(n/2):0;
-    var tot=n*hh*4000-gift*4000;
+    var n=val('qn'),hh=val('qh'),promo=false,gift=0;
+    var tot=n*hh*4000;
     $('#qtotal').textContent=rub(tot);
     var rows=[['Квадроциклов',n],['Часов',hh],['Базовая цена',rub(n*hh*4000)]];
-    if(gift)rows.push(['Акция 1+1','−'+rub(gift*4000)]);
-    rows.push(['Дата и время',ruDate($('#qdate').value)+', '+$('#qtime').value]);
+        rows.push(['Дата и время',ruDate($('#qdate').value)+', '+$('#qtime').value]);
     dl($('#qsum'),rows);
     var name=$('#qname').value.trim(),ph=$('#qphone').value.trim();
     qmsg='Здравствуйте! Хочу забронировать квадроциклы.\nКвадроциклов: '+n+', на '+hh+' ч'+(promo&&gift?' (акция 1+1)':'')+
